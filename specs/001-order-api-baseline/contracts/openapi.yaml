@@ -1,0 +1,73 @@
+openapi: 3.1.0
+info:
+  title: Order API
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Check application health
+      responses:
+        "200":
+          description: The application is healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+  /orders:
+    post:
+      operationId: createOrder
+      summary: Create an ephemeral order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderRequest"
+      responses:
+        "201":
+          description: Order created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "422":
+          description: Invalid order request or unexpected field
+components:
+  schemas:
+    Health:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status:
+          type: string
+          const: healthy
+    OrderRequest:
+      type: object
+      additionalProperties: false
+      required: [product, quantity]
+      properties:
+        product:
+          type: string
+          minLength: 1
+        quantity:
+          type: integer
+          exclusiveMinimum: 0
+    Order:
+      type: object
+      additionalProperties: false
+      required: [order_id, product, quantity, status]
+      properties:
+        order_id:
+          type: string
+          format: uuid
+        product:
+          type: string
+          minLength: 1
+        quantity:
+          type: integer
+          exclusiveMinimum: 0
+        status:
+          type: string
+          const: created
