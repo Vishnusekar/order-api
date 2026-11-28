@@ -1,7 +1,7 @@
 from uuid import uuid4
 
 from fastapi import FastAPI
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 app = FastAPI(
     title="Order API",
@@ -11,8 +11,21 @@ app = FastAPI(
 
 
 class OrderRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
     product: str
-    quantity: int
+    quantity: int = Field(strict=True, gt=0)
+
+    @field_validator("product", mode="before")
+    @classmethod
+    def normalize_product(cls, value):
+        if not isinstance(value, str):
+            return value
+
+        normalized = value.strip()
+        if not normalized:
+            raise ValueError("product must not be empty")
+        return normalized
 
 
 @app.get("/health")

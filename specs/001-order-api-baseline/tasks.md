@@ -25,11 +25,11 @@
 
 **CRITICAL**: Complete this phase before any user story implementation begins.
 
-- [ ] T005 Update `app/main.py` with strict Pydantic request-model configuration for the shared API foundation.
-- [ ] T006 [P] Create `policies/validate_manifests.py` using Python and pinned PyYAML to validate Kubernetes security and resource requirements.
-- [ ] T007 [P] Create `Dockerfile` for a numeric non-root runtime that uses the pinned `requirements.txt`.
-- [ ] T008 [P] Create `k8s/deployment.yaml` with configurable image tag, probes, resources, security context, and termination grace period.
-- [ ] T009 [P] Create `k8s/service.yaml` for access to the Order API.
+- [x] T005 Update `app/main.py` with strict Pydantic request-model configuration for the shared API foundation.
+- [x] T006 [P] Create `policies/validate_manifests.py` using Python and pinned PyYAML to validate Kubernetes security and resource requirements.
+- [x] T007 [P] Create `Dockerfile` for a numeric non-root runtime that uses the pinned `requirements.txt`.
+- [x] T008 [P] Create `k8s/deployment.yaml` with configurable image tag, probes, resources, security context, and termination grace period.
+- [x] T009 [P] Create `k8s/service.yaml` for access to the Order API.
 
 **Checkpoint**: Shared application, container, manifest, and validation foundations are ready.
 
