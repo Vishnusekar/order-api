@@ -80,17 +80,29 @@ for manifest validation when a cluster is not needed.
 
 ## Termination evidence
 
-For a manual SIGTERM qualification, first prove the server has accepted and begun
-processing a held request. Do not use a request-rate limiter alone, because it can
-also throttle the upload. With a request confirmed in flight, terminate the Pod and observe:
+Run the reproducible, isolated SIGTERM demonstration against the deployed image:
 
-- normal Service traffic stops routing to the terminating Pod,
-- no preStop hook is configured,
-- the application receives SIGTERM,
-- accepted work finishes within 30 seconds,
-- no accepted request is interrupted,
-- Kubernetes records normal Pod termination.
+```bash
+./scripts/termination-drain-validation.sh
+```
 
-Record the in-flight request evidence, Pod/Service state, `kubectl` events, and
-application shutdown logs together. The current repository does not claim T035
-complete until that in-flight acceptance is demonstrated.
+The script creates a temporary two-replica test Deployment and Service in the
+current namespace. Test-only middleware, mounted from a ConfigMap, holds a fully
+uploaded `/orders` request for 18 seconds and logs when processing starts and
+completes. A separate client Pod keeps the request connection alive while the
+target Pod is deleted. The script verifies that the target is no longer a ready
+EndpointSlice endpoint, makes eight new requests through the temporary Service
+to confirm they reach only the surviving Pod, and checks that the original
+request receives HTTP 201 within the 30-second grace period.
+
+The EndpointSlice and Service checks cover new traffic only; the held request
+uses a direct Pod connection, and its separate HTTP 201 response is the evidence
+that accepted work drained. This isolates Uvicorn's active-request shutdown
+behavior and does not model every application workload or external proxy.
+
+The production Deployment, API routes, and `GET /health` contract are not
+modified. No `preStop` hook is used. Kubernetes events, EndpointSlice state,
+Pod details, client response/failure, application logs, and timing records are
+written to the printed evidence directory (under `${TMPDIR:-/tmp}` by default).
+Set `ORDER_API_IMAGE` to select an image explicitly or `DRAIN_EVIDENCE_DIR` to
+choose an evidence location.
