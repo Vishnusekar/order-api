@@ -5,19 +5,26 @@
 - Python 3.11 or newer
 - Docker for container build and runtime validation
 - Kubernetes client and cluster access for deployed validation
-- A manifest lint/policy tool configured for this repository
+- Kubectl support for declarative apply and Kustomize
 
 ## Install dependencies
 
 ```bash
-python -m pip install -r requirements.txt
-python -m pip install pytest httpx
+python3 -m pip install -r requirements.txt
 ```
 
 ## Run automated tests
 
 ```bash
-pytest -q
+python3 -m unittest discover -s tests -p 'test_*.py'
+python3 policies/validate_manifests.py k8s/
+kubectl apply --dry-run=client -f k8s/
+```
+
+The repository validation entry point runs the unittest suite, Kubernetes dry-run,
+and manifest policy check:
+
+```bash
 ./scripts/validate.sh
 ```
 
@@ -46,17 +53,36 @@ Expected:
 ## Build and deploy
 
 ```bash
-docker build -t order-api:<approved-tag> .
-kubectl apply -f k8s/
-kubectl rollout status deployment/order-api
-./scripts/runtime-validation.sh
+docker build --tag order-api:local .
+kubectl apply -k .
+kubectl rollout status deployment/order-api --timeout=120s
 ```
 
-The runtime validation script should verify `/health` and submit a valid order through the Kubernetes Service. It should confirm HTTP 201 and the complete successful response contract.
+For a local image on a Docker-based minikube cluster, load the image before applying:
+
+```bash
+minikube image load order-api:local
+kubectl apply -k .
+```
+
+After deployment, set the runtime target and run the curl-based contract check:
+
+```bash
+kubectl port-forward service/order-api 18080:80
+ORDER_API_URL=http://127.0.0.1:18080 ./scripts/runtime-validation.sh
+```
+
+The runtime validation script verifies `/health` returns HTTP 200 with
+`{"status":"healthy"}` and `/orders` returns HTTP 201 with `order_id`,
+normalized `product`, submitted `quantity`, and `status="created"`.
+Use `kubectl apply --dry-run=client -f k8s/` or `kubectl apply --dry-run=client -k .`
+for manifest validation when a cluster is not needed.
 
 ## Termination evidence
 
-With a request in flight, terminate the Pod and observe:
+For a manual SIGTERM qualification, first prove the server has accepted and begun
+processing a held request. Do not use a request-rate limiter alone, because it can
+also throttle the upload. With a request confirmed in flight, terminate the Pod and observe:
 
 - normal Service traffic stops routing to the terminating Pod,
 - no preStop hook is configured,
@@ -64,3 +90,7 @@ With a request in flight, terminate the Pod and observe:
 - accepted work finishes within 30 seconds,
 - no accepted request is interrupted,
 - Kubernetes records normal Pod termination.
+
+Record the in-flight request evidence, Pod/Service state, `kubectl` events, and
+application shutdown logs together. The current repository does not claim T035
+complete until that in-flight acceptance is demonstrated.

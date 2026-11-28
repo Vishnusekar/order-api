@@ -131,8 +131,8 @@
 
 **Purpose**: Reconcile documentation and run the complete reproducible validation flow.
 
-- [ ] T037 [P] Align `specs/001-order-api-baseline/quickstart.md` with the approved `unittest`, PyYAML, `kubectl`, Docker, and `curl` tooling.
-- [ ] T038 [P] Remove or prevent sensitive order payload and secret logging from `app/main.py`.
+- [x] T037 [P] Align `specs/001-order-api-baseline/quickstart.md` with the approved `unittest`, PyYAML, `kubectl`, Docker, and `curl` tooling.
+- [x] T038 [P] Remove or prevent sensitive order payload and secret logging from `app/main.py`.
 - [ ] T039 Run `python3 -m unittest discover -s tests -p 'test_*.py'` and resolve failures.
 - [ ] T040 Run `docker build --tag order-api:local .`.
 - [ ] T041 Run `kubectl apply --dry-run=client -f k8s/` and `python3 policies/validate_manifests.py k8s/`.
