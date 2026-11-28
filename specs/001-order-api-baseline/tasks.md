@@ -43,15 +43,15 @@
 
 ### Tests for User Story 1
 
-- [ ] T010 [P] [US1] Add unit and integration health coverage in separate files: `tests/unit/test_health.py` and `tests/integration/test_health.py`.
-- [ ] T011 [P] [US1] Add deployed health and probe assertions to `scripts/runtime-validation.sh`.
+- [x] T010 [P] [US1] Add unit and integration health coverage in separate files: `tests/unit/test_health.py` and `tests/integration/test_health.py`.
+- [x] T011 [P] [US1] Add deployed health and probe assertions to `scripts/runtime-validation.sh`.
 
 ### Implementation for User Story 1
 
-- [ ] T012 [US1] Implement or preserve `GET /health` in `app/main.py` using the canonical `HealthState` response from `data-model.md`.
-- [ ] T013 [US1] Configure both Kubernetes readiness and liveness probes for `GET /health` in `k8s/deployment.yaml`.
-- [ ] T014 [US1] Configure the 30-second `terminationGracePeriodSeconds` and omit a `preStop` hook in `k8s/deployment.yaml`.
-- [ ] T015 [P] [US1] Add US1 startup, health-check, and shutdown diagnostic logging in `app/main.py` without request bodies or secrets.
+- [x] T012 [US1] Implement or preserve `GET /health` in `app/main.py` using the canonical `HealthState` response from `data-model.md`.
+- [x] T013 [US1] Configure both Kubernetes readiness and liveness probes for `GET /health` in `k8s/deployment.yaml`.
+- [x] T014 [US1] Configure the 30-second `terminationGracePeriodSeconds` and omit a `preStop` hook in `k8s/deployment.yaml`.
+- [x] T015 [P] [US1] Add US1 startup, health-check, and shutdown diagnostic logging in `app/main.py` without request bodies or secrets.
 
 **Checkpoint**: Health and graceful termination behavior are independently testable.
 

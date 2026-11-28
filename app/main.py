@@ -1,12 +1,25 @@
+import logging
+from contextlib import asynccontextmanager
 from uuid import uuid4
 
 from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+logger = logging.getLogger("order-api")
+
+
+@asynccontextmanager
+async def lifespan(application: FastAPI):
+    logger.info("application starting")
+    yield
+    logger.info("application shutdown initiated")
+
+
 app = FastAPI(
     title="Order API",
     description="A minimal API for creating orders",
     version="1.0.0",
+    lifespan=lifespan,
 )
 
 
@@ -30,6 +43,7 @@ class OrderRequest(BaseModel):
 
 @app.get("/health")
 def health():
+    logger.info("health check passed")
     return {"status": "healthy"}
 
 
