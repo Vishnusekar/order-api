@@ -87,15 +87,15 @@
 
 ### Tests for User Story 3
 
-- [ ] T022 [P] [US3] Add strict invalid-request unit tests in `tests/unit/test_order_validation.py`.
-- [ ] T023 [P] [US3] Add HTTP 422 integration tests for malformed payloads in `tests/integration/test_order_validation.py`.
+- [x] T022 [P] [US3] Add strict invalid-request unit tests in `tests/unit/test_order_validation.py`.
+- [x] T023 [P] [US3] Add HTTP 422 integration tests for malformed payloads in `tests/integration/test_order_validation.py`.
 
 ### Implementation for User Story 3
 
-- [ ] T024 [US3] Configure `extra="forbid"` and strict Pydantic field behavior for `data-model.md` `OrderRequest.product` and `data-model.md` `OrderRequest.quantity`.
-- [ ] T025 [US3] Ensure whitespace-only and missing `OrderRequest.product` values return HTTP 422 in `app/main.py`.
-- [ ] T026 [US3] Ensure boolean, numeric-string, fractional, null, missing, zero, and negative `OrderRequest.quantity` values return HTTP 422 in `app/main.py`.
-- [ ] T027 [US3] Reject unexpected JSON fields for `OrderRequest` with HTTP 422 and no order creation in `app/main.py`.
+- [x] T024 [US3] Configure `extra="forbid"` and strict Pydantic field behavior for `data-model.md` `OrderRequest.product` and `data-model.md` `OrderRequest.quantity`.
+- [x] T025 [US3] Ensure whitespace-only and missing `OrderRequest.product` values return HTTP 422 in `app/main.py`.
+- [x] T026 [US3] Ensure boolean, numeric-string, fractional, null, missing, zero, and negative `OrderRequest.quantity` values return HTTP 422 in `app/main.py`.
+- [x] T027 [US3] Reject unexpected JSON fields for `OrderRequest` with HTTP 422 and no order creation in `app/main.py`.
 
 **Checkpoint**: Invalid order inputs are independently testable and return explicit HTTP 422 failures.
 
