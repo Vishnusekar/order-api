@@ -133,11 +133,11 @@
 
 - [x] T037 [P] Align `specs/001-order-api-baseline/quickstart.md` with the approved `unittest`, PyYAML, `kubectl`, Docker, and `curl` tooling.
 - [x] T038 [P] Remove or prevent sensitive order payload and secret logging from `app/main.py`.
-- [ ] T039 Run `python3 -m unittest discover -s tests -p 'test_*.py'` and resolve failures.
-- [ ] T040 Run `docker build --tag order-api:local .`.
-- [ ] T041 Run `kubectl apply --dry-run=client -f k8s/` and `python3 policies/validate_manifests.py k8s/`.
-- [ ] T042 Run `./scripts/runtime-validation.sh` against a deployed clean-environment instance and record evidence.
-- [ ] T043 Re-read the implementation against `specs/001-order-api-baseline/spec.md` and confirm additive response behavior.
+- [x] T039 Run `python3 -m unittest discover -s tests -p 'test_*.py'` and resolve failures.
+- [x] T040 Run `docker build --tag order-api:local .`.
+- [x] T041 Run `kubectl apply --dry-run=client -f k8s/` and `python3 policies/validate_manifests.py k8s/`.
+- [x] T042 Run `./scripts/runtime-validation.sh` against a deployed clean-environment instance and record evidence.
+- [x] T043 Re-read the implementation against `specs/001-order-api-baseline/spec.md` and confirm additive response behavior.
 
 ---
 
