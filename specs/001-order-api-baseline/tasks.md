@@ -109,18 +109,19 @@
 
 ### Tests for User Story 4
 
-- [ ] T028 [P] [US4] Add manifest policy unit tests in `tests/unit/test_manifest_policy.py` for non-root, privilege escalation, capabilities, resources, probes, and termination grace.
-- [ ] T029 [P] [US4] Add a manifest validation entry point to `scripts/validate.sh`.
+- [x] T028 [P] [US4] Add manifest policy unit tests in `tests/unit/test_manifest_policy.py` for non-root, privilege escalation, capabilities, resources, probes, and termination grace.
+- [x] T029 [P] [US4] Add a manifest validation entry point to `scripts/validate.sh`.
 
 ### Implementation for User Story 4
 
-- [ ] T030 [US4] Set container `runAsNonRoot`, `allowPrivilegeEscalation: false`, and dropped capabilities in `k8s/deployment.yaml`.
-- [ ] T031 [US4] Define CPU and memory requests and limits for the container in `k8s/deployment.yaml`.
-- [ ] T032 [US4] Make the container image tag configurable and expose the application through `k8s/service.yaml`.
-- [ ] T033 [US4] Implement repository checks for `DeploymentConfiguration` security, resources, probes, image configuration, and Service access in `policies/validate_manifests.py`.
-- [ ] T034 [US4] Implement deployed `/health` and `/orders` runtime evidence in `scripts/runtime-validation.sh`.
+- [x] T030 [US4] Set container `runAsNonRoot`, `allowPrivilegeEscalation: false`, and dropped capabilities in `k8s/deployment.yaml`.
+- [x] T031 [US4] Define CPU and memory requests and limits for the container in `k8s/deployment.yaml`.
+- [x] T032 [US4] Make the container image tag configurable and expose the application through `k8s/service.yaml`.
+- [x] T033 [US4] Implement repository checks for `DeploymentConfiguration` security, resources, probes, image configuration, and Service access in `policies/validate_manifests.py`.
+- [x] T034 [US4] Implement deployed `/health` and `/orders` runtime evidence in `scripts/runtime-validation.sh`.
 - [ ] T035 [US4] Perform a manual in-flight SIGTERM demonstration: start a slow or held request, delete or terminate the Pod, verify normal Service traffic stops routing to it, verify accepted work completes within the 30-second grace period, and record `kubectl` events plus application shutdown evidence.
-- [ ] T036 [P] [US4] Update `scripts/validate.sh` to run `python3 -m unittest`, `kubectl apply --dry-run=client -f k8s/`, and `python3 policies/validate_manifests.py k8s/`.
+  - **Evidence note:** Verified Pod replacement, `Killing` events, Uvicorn application shutdown completion, and an HTTP 201 slow-request response. The `curl --limit-rate 10b` result does not prove the server had accepted and begun processing the request before termination because the limiter can also throttle request upload; service traffic removal and confirmed in-flight drain remain unverified.
+- [x] T036 [P] [US4] Update `scripts/validate.sh` to run `python3 -m unittest`, `kubectl apply --dry-run=client -f k8s/`, and `python3 policies/validate_manifests.py k8s/`.
 
 **Checkpoint**: Kubernetes deployment and runtime safety validation are complete.
 
