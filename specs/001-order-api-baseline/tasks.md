@@ -12,7 +12,7 @@
 
 **Purpose**: Establish the minimal test and validation structure described by the implementation plan.
 
-- [ ] T001 Create the test directories `tests/unit/`, `tests/integration/`, and `tests/contract/` in the repository root.
+- [x] T001 Create the test directories `tests/unit/`, `tests/integration/`, and `tests/contract/` in the repository root.
 - [ ] T002 [P] Add a standard-library `unittest` test entry point without changing pinned dependencies in `requirements.txt`.
 - [ ] T003 [P] Create `scripts/validate.sh` to run repository tests and manifest validation with no new test dependencies.
 - [ ] T004 [P] Create `scripts/runtime-validation.sh` using `curl` and standard tools to validate deployed `/health` and `/orders`.
