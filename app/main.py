@@ -2,7 +2,7 @@ import logging
 from contextlib import asynccontextmanager
 from uuid import uuid4
 
-from fastapi import FastAPI
+from fastapi import FastAPI, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 logger = logging.getLogger("order-api")
@@ -47,11 +47,13 @@ def health():
     return {"status": "healthy"}
 
 
-@app.post("/orders")
+@app.post("/orders", status_code=status.HTTP_201_CREATED)
 def create_order(order: OrderRequest):
-    return {
+    response = {
         "order_id": str(uuid4()),
         "product": order.product,
         "quantity": order.quantity,
         "status": "created",
     }
+    logger.info("order creation succeeded")
+    return response

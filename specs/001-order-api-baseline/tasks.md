@@ -65,15 +65,15 @@
 
 ### Tests for User Story 2
 
-- [ ] T016 [P] [US2] Add contract tests for `POST /orders` valid responses in `tests/contract/test_orders_contract.py`.
-- [ ] T017 [P] [US2] Add integration coverage for normalized products and distinct UUIDs in `tests/integration/test_orders.py`.
+- [x] T016 [P] [US2] Add contract tests for `POST /orders` valid responses in `tests/contract/test_orders_contract.py`.
+- [x] T017 [P] [US2] Add integration coverage for normalized products and distinct UUIDs in `tests/integration/test_orders.py`.
 
 ### Implementation for User Story 2
 
-- [ ] T018 [US2] Implement normalized `OrderRequest.product` handling in `app/main.py`, resolving `data-model.md` `OrderRequest.product`.
-- [ ] T019 [US2] Implement strict positive `OrderRequest.quantity` handling in `app/main.py`, resolving `data-model.md` `OrderRequest.quantity`.
-- [ ] T020 [US2] Implement HTTP 201 order creation with `Order.order_id`, `Order.product`, `Order.quantity`, and `Order.status` in `app/main.py`, resolving `data-model.md` `Order`.
-- [ ] T021 [P] [US2] Add US2 order-creation outcome diagnostic logging in `app/main.py` without logging secrets or order payload details.
+- [x] T018 [US2] Implement normalized `OrderRequest.product` handling in `app/main.py`, resolving `data-model.md` `OrderRequest.product`.
+- [x] T019 [US2] Implement strict positive `OrderRequest.quantity` handling in `app/main.py`, resolving `data-model.md` `OrderRequest.quantity`.
+- [x] T020 [US2] Implement HTTP 201 order creation with `Order.order_id`, `Order.product`, `Order.quantity`, and `Order.status` in `app/main.py`, resolving `data-model.md` `Order`.
+- [x] T021 [P] [US2] Add US2 order-creation outcome diagnostic logging in `app/main.py` without logging secrets or order payload details.
 
 **Checkpoint**: Valid order creation is independently testable and returns the complete contract.
 
