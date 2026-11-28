@@ -14,8 +14,8 @@
 
 - [x] T001 Create the test directories `tests/unit/`, `tests/integration/`, and `tests/contract/` in the repository root.
 - [x] T002 [P] Add a standard-library `unittest` test entry point without changing pinned dependencies in `requirements.txt`.
-- [ ] T003 [P] Create `scripts/validate.sh` to run repository tests and manifest validation with no new test dependencies.
-- [ ] T004 [P] Create `scripts/runtime-validation.sh` using `curl` and standard tools to validate deployed `/health` and `/orders`.
+- [x] T003 [P] Create `scripts/validate.sh` to run repository tests and manifest validation with no new test dependencies.
+- [x] T004 [P] Create `scripts/runtime-validation.sh` using `curl` and standard tools to validate deployed `/health` and `/orders`.
 
 ---
 
